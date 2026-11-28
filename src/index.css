@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-passport: #a8101f;
+}
+
+@layer components {
+  /* Veta de la madera con degradados, sin imágenes */
+  .wood-table {
+    background:
+      repeating-linear-gradient(14deg, transparent 0 118px, rgb(120 92 62 / 0.28) 118px 120px),
+      repeating-linear-gradient(13.5deg, transparent 0 9px, rgb(150 117 80 / 0.12) 9px 11px, transparent 11px 23px),
+      repeating-linear-gradient(14.5deg, #d8c3a5 0 47px, #cdb594 47px 83px, #e0cdb0 83px 131px);
+  }
+
+  /* Tamaño de una hoja, proporción de pasaporte (88 x 125 mm) */
+  .book {
+    width: min(320px, 46vw, 50svh);
+    aspect-ratio: 88 / 125;
+  }
+
+  /* Sello de tinta: el SVG es la máscara y la tinta (currentColor) el relleno */
+  .stamp {
+    background-color: currentColor;
+    mask: var(--stamp-art) center / contain no-repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  /* Textura de piel de la portada */
+  .leather::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.25), transparent 7%),
+      linear-gradient(135deg, rgb(255 255 255 / 0.12), transparent 45%, rgb(0 0 0 / 0.15));
+    pointer-events: none;
+  }
+}
